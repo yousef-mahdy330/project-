@@ -9,14 +9,16 @@
 <body>
 
 <!-- Navbar -->
-<nav>
-    <ul>
-        <!-- Logo: links back to the landing page. Swap the text for an <img> later -->
-        <li class="logo"><a href="home.html">Logo</a></li>
-        <li class="nav-right"><a href="">Cart</a></li>
-        <li class="nav-right"><a href="contact.html">Contact Us</a></li>
-        <li class="nav-right"><a href="about.html">About Us</a></li>
-        <li class="nav-right"><a href="">Products</a></li>
+<nav class="navbar">
+    <!-- Logo: links back to the landing page. Swap the text for an <img> later -->
+    <div class="logo">
+        <a href="index.html">Logo</a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="">Products</a></li>
+        <li><a href="">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+        <li><a href="">Cart</a></li>
     </ul>
 </nav>
 
@@ -25,9 +27,14 @@
     <div class="hero-content">
         <h1>Everything you need, delivered to your door</h1>
         <p>Quality products at fair prices, from a store you can trust.</p>
-        <a href="" class="cta-button">Go to Products</a>
-        <a href="" class="cta-button">About Us</a>
+        <div class="hero-buttons">
+            <a href="" class="cta-button primary">Go to Products</a>
+            <a href="" class="cta-button secondary">About Us</a>
+        </div>
     </div>
+
+    <!-- Image side: set in CSS (images/hero.png) -->
+    <div class="hero-image"></div>
 </section>
 
 <!-- Why shop with us -->
@@ -35,14 +42,17 @@
     <h2>Why shop with us</h2>
     <div class="feature-grid">
         <div class="feature">
+            <img src="images/fast-delivery.png" alt="Fast delivery">
             <h3>Fast delivery</h3>
             <p>Your order arrives quickly, with tracking from checkout to your door.</p>
         </div>
         <div class="feature">
+            <img src="images/secure-payment.png" alt="Secure payment" class="smaller">
             <h3>Secure payment</h3>
             <p>Your payment details are protected every step of the way.</p>
         </div>
         <div class="feature">
+            <img src="images/easy-returns.png" alt="Easy returns">
             <h3>Easy returns</h3>
             <p>Changed your mind? Send it back with no hassle.</p>
         </div>

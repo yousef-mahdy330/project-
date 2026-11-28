@@ -1,120 +1,182 @@
+/* Base Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9fafb;
+    color: #1f2937;
+}
+
 /* Navbar Styles */
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: #333;
-}
-
-li {
-  float: left;
-}
-
-li a {
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-}
-
-li a:hover {
-  background-color: #111;
-}
-
-/* Logo on the left, page links on the right */
-.logo a {
-  font-size: 1.3rem;
-  font-weight: bold;
-}
-
-.nav-right {
-  float: right;
-}
-
-/* Hero Section */
-.hero {
-    background-image: url('../images/hero.jpg');
-    background-size: cover;
-    background-position: center;
-    height: 60vh;
+.navbar {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    text-align: center;
+    background-color: #131c31;
+    padding: 12px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo a {
     color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+}
+
+/* Hero Section: text on the left, image on the right */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+    background-color: #131c31;
+    color: white;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 8%;
+}
+
+.hero-image {
+    background-image: url('../images/hero.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: content-box;   /* keeps the image inside the padding */
+    padding: 40px;
 }
 
 .hero-content h1 {
     font-size: 3rem;
-    margin-bottom: 20px;
+    line-height: 1.2;
+    margin-bottom: 18px;
 }
 
 .hero-content p {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
+    font-size: 1.25rem;
+    margin-bottom: 28px;
+    color: #e5e7eb;
+    line-height: 1.5;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .cta-button {
-    background-color: #f0c14b;
-    color: black;
-    padding: 10px 20px;
-    margin: 0 5px;
+    padding: 12px 26px;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-weight: bold;
+    font-size: 1rem;
 }
 
-.cta-button:hover {
-    background-color: #e0b038;
+.cta-button.primary {
+    background-color: #f59e0b;
+    color: #111827;
+}
+
+.cta-button.secondary {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 2px solid white;
 }
 
 /* Features Section */
 .features {
-    padding: 50px 20px;
+    padding: 60px 5%;
+    background-color: #ffffff;
     text-align: center;
 }
 
 .features h2 {
     font-size: 2rem;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
+    color: #131c31;
 }
 
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+.feature {
+    padding: 20px;
+}
+
+.feature img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
+/* Padding shrinks the picture inside the same 150px slot, so headings stay lined up */
+.feature img.smaller {
+    padding: 15px;
+}
+
+.feature h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: #131c31;
+}
+
+.feature p {
+    color: #4b5563;
+    line-height: 1.5;
+}
+
 /* Footer */
 footer {
-    background-color: #232f3e;
+    background-color: #131c31;
     color: white;
     text-align: center;
-    padding: 40px;
-    margin-top: 50px;
+    padding: 40px 20px;
+}
+
+footer p {
+    margin-bottom: 15px;
+    color: #9ca3af;
 }
 
 .footer-links a {
     color: white;
-    margin: 0 10px;
+    margin: 0 12px;
     text-decoration: none;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 2rem;
-    }
-
-    .hero-content p {
-        font-size: 1rem;
-    }
+    font-size: 0.95rem;
 }
