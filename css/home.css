@@ -9,6 +9,8 @@
 body {
     background-color: #f9fafb;
     color: #1f2937;
+    height: 100vh;
+    overflow: hidden;
 }
 
 /* Navbar Styles */
@@ -180,3 +182,4 @@ footer p {
     text-decoration: none;
     font-size: 0.95rem;
 }
+
