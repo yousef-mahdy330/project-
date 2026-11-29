@@ -1,0 +1,40 @@
+body {
+    font-family: Arial;
+    background-color: #f2f2f2;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: #172b4d;
+}
+
+form {
+    background-color: white;
+    padding: 25px;
+    width: 300px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background-color: ;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: orange;
+}
+
+#result {
+    color: green;
+}
