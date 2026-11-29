@@ -33,12 +33,22 @@ body {
     font-size: 1.4rem;
     font-weight: bold;
     text-decoration: none;
+    display: block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.logo a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 .logo img {
     height: 45px;
     width: auto;
     display: block;
+    filter: invert(1);
+    mix-blend-mode: screen;
 }
 
 .nav-links {
