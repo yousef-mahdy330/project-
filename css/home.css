@@ -6,11 +6,13 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html {
+    scrollbar-color: #4b5563 #131c31;
+}
+
 body {
     background-color: #f9fafb;
     color: #1f2937;
-    height: 100vh;
-    overflow: hidden;
 }
 
 /* Navbar Styles */
@@ -182,4 +184,3 @@ footer p {
     text-decoration: none;
     font-size: 0.95rem;
 }
-
