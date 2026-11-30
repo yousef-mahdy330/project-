@@ -1,53 +1,60 @@
-{% extends 'store/base.html' %}
-{% load static %}
-{% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/about.css' %}">
-{% endblock %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us - NileCart</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
 
-<!--Navbar-->
-    
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="home.html"><img src="images/logo.png" alt="Store logo"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="">Cart</a></li>
+    </ul>
+</nav>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="about-header">
-            <h1>About NileCart</h1>
-            <p>Learn more about our mission, history, and values.</p>
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="about-header">
+        <h1>About NileCart</h1>
+        <p>Learn more about our mission, history, and values.</p>
+    </div>
+
+    <div class="about-content">
+        <div class="about-item">
+            <h2>Our Mission</h2>
+            <p>Our mission is to create a convenient and accessible online shopping experience for customers across Egypt. We aim to connect people with the products they need through an easy to use platform that values affordability, variety, and customer satisfaction.</p>
         </div>
-        <div class="about-content">
-            <div class="about-item">
-                <h2>Our Mission</h2>
-                <p>Our mission is to create a convenient and accessible online shopping experience for customers across Egypt. We aim to connect people with the products they need through an easy to use platform that values affordability, variety, and customer satisfactio</p>
-            </div>
-            <div class="about-item">
-                <h2>Our Story</h2>
-                <p>NileCart started as a student project driven by creativity, ambition, and a shared interest in technology and business.
 
-We wanted to create more than just another online shopping website. We wanted to build a platform that reflects the needs of Egyptian customers while allowing us to apply our knowledge and develop real world skills.
-
-Although we are at the beginning of our journey, we see NileCart as an opportunity to learn, innovate, and create something meaningful.</p>
-            </div>
-            <div class="about-item">
-                <h2>Our Values</h2>
-                <p>NileCart is guided by four principles: Trust: We believe in honesty and transparency.
-
-Quality: We aim to provide products that meet customer expectations.
-
-Affordability: We believe shopping should fit everyone's budget.
-
-Innovation: We use technology to improve online shopping.
-
-Customer Satisfaction: Our customers always come first. </p>
-            </div>
+        <div class="about-item">
+            <h2>Our Story</h2>
+            <p>NileCart started as a student project driven by creativity, ambition, and a shared interest in technology and business.</p>
+            <p>We wanted to create more than just another online shopping website. We wanted to build a platform that reflects the needs of Egyptian customers while allowing us to apply our knowledge and develop real world skills.</p>
+            <p>Although we are at the beginning of our journey, we see NileCart as an opportunity to learn, innovate, and create something meaningful.</p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    
+        <div class="about-item">
+            <h2>Our Values</h2>
+            <p>NileCart is guided by four principles:</p>
+            <ul class="values-list">
+                <li><strong>Trust:</strong> We believe in honesty and transparency.</li>
+                <li><strong>Quality:</strong> We aim to provide products that meet customer expectations.</li>
+                <li><strong>Affordability:</strong> We believe shopping should fit everyone's budget.</li>
+                <li><strong>Innovation:</strong> We use technology to improve online shopping.</li>
+                <li><strong>Customer Satisfaction:</strong> Our customers always come first.</li>
+            </ul>
+        </div>
+    </div>
+</section>
 
-    
-
-{% endblock %}
-{% block extra_scripts %}
-<script src="{% static 'js/about.js' %}"></script>
-{% endblock %}
+</body>
+</html>
