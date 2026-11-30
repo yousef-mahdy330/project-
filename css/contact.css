@@ -1,0 +1,59 @@
+body {
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+.contact {
+    padding: 40px 20px;
+}
+
+.contact h1 {
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.contact h3 {
+    margin: 25px 0 10px;
+}
+
+.contact p {
+    margin-bottom: 8px;
+}
+
+form {
+    background-color: white;
+    padding: 25px;
+    width: 300px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background-color: #f59e0b;
+    color: #111827;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: #d97706;
+}
+
+/* Greyed out and unclickable until every field is filled in */
+button:disabled {
+    background-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    margin-top: 15px;
+}

@@ -1,5 +1,19 @@
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
+const submitButton = contactForm.querySelector("button[type='submit']");
+const fields = contactForm.querySelectorAll("input, textarea");
+
+// Enable the button only when every field has text in it
+function updateButton() {
+    const allFilled = Array.from(fields).every(field => field.value.trim() !== "");
+    submitButton.disabled = !allFilled;
+}
+
+// Re-check every time the user types
+fields.forEach(field => field.addEventListener("input", updateButton));
+
+// Start with the button disabled
+updateButton();
 
 contactForm.addEventListener("submit", function(event) {
 
@@ -21,4 +35,5 @@ contactForm.addEventListener("submit", function(event) {
         "Thank you! Your message has been received.";
 
     contactForm.reset();
+    updateButton();
 });
