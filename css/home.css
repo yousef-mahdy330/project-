@@ -77,6 +77,8 @@ body {
     min-height: 70vh;
     background-color: #131c31;
     color: white;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    padding-bottom: 60px;
 }
 
 .hero-content {
@@ -84,6 +86,25 @@ body {
     flex-direction: column;
     justify-content: center;
     padding: 60px 8%;
+    position: relative;
+    z-index: 0;
+}
+
+/* Shopping icon pattern (cart, price tag, bag, package) around the text, in a muted blue so it never competes with the white headline */
+.hero-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22 fill=%22none%22 stroke=%22%238da2c9%22 stroke-opacity=%220.2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(14 14) scale(1.5)%22%3E%3Cpath d=%22M3 4h3l2.5 11h9.5l2-8H7%22/%3E%3Ccircle cx=%2210%22 cy=%2219%22 r=%221.5%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%221.5%22/%3E%3C/g%3E%3Cg transform=%22translate(96 16) rotate(15 12 12) scale(1.4)%22%3E%3Cpath d=%22M3 11.5V4h7.5L21 14.5 14.5 21z%22/%3E%3Ccircle cx=%227.5%22 cy=%228%22 r=%221.3%22/%3E%3C/g%3E%3Cg transform=%22translate(18 96) rotate(-10 12 12) scale(1.4)%22%3E%3Cpath d=%22M5 8h14l-1 12H6z%22/%3E%3Cpath d=%22M9 8V6a3 3 0 0 1 6 0v2%22/%3E%3C/g%3E%3Cg transform=%22translate(98 96) scale(1.4)%22%3E%3Cpath d=%22M3 8l9-5 9 5v8l-9 5-9-5z%22/%3E%3Cpath d=%22M3 8l9 5 9-5M12 13v8%22/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    background-repeat: repeat;   /* tiles seamlessly so the drift animation loops without a jump */
+    /* Clear the area behind the text, fade out before the image, and fade out at the top and bottom */
+    mask-image:
+        radial-gradient(ellipse 55% 50% at 40% 50%, transparent 40%, black 100%),
+        linear-gradient(to right, black 60%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 20%, black 65%, transparent 100%);
+    mask-composite: intersect;
 }
 
 .hero-image {
@@ -222,4 +243,118 @@ footer p {
 
 .footer-links a:hover {
     text-decoration: underline;
+}
+
+/* ===== Hero Animations ===== */
+
+/* 1. Pattern drifts diagonally by exactly one tile (160px), so the loop is seamless */
+@keyframes drift {
+    from { background-position: 0 0; }
+    to   { background-position: 160px 160px; }
+}
+
+.hero-content::before {
+    animation: drift 30s linear infinite;
+}
+
+/* 2. Hero image floats gently up and down */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+.hero-image {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 3. Headline, paragraph and buttons fade up one after another on page load */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    animation: fade-up 0.8s ease both;
+}
+
+.hero-content p {
+    animation: fade-up 0.8s ease 0.2s both;
+}
+
+.hero-buttons {
+    animation: fade-up 0.8s ease 0.4s both;
+}
+
+/* 4. Amber underline slides in from the left when hovering a nav link */
+.nav-links li a {
+    position: relative;
+}
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    background-color: #f59e0b;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+}
+
+/* 5. Soft glow ring pulses from the main button now and then (starts after the fade-in) */
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); }
+    30%  { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); }
+    100% { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); }
+}
+.cta-button.primary {
+    animation: pulse 2s ease-out 2s infinite;
+}
+
+.cta-button.primary:hover {
+    animation: none;
+}
+
+/* 6. "Why shop with us" items fade in as you scroll to them (home.js adds .visible) */
+.js .feature {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .feature.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js .feature:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.js .feature:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* Turn all of the above off for people who have reduced motion enabled */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content::before,
+    .hero-image,
+    .hero-content h1,
+    .hero-content p,
+    .hero-buttons,
+    .cta-button.primary {
+        animation: none;
+    }
+
+    .js .feature {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
