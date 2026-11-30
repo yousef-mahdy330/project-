@@ -1,39 +1,47 @@
+// Get the contact form and its elements
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 const submitButton = contactForm.querySelector("button[type='submit']");
 const fields = contactForm.querySelectorAll("input, textarea");
 
-// Enable the button only when every field has text in it
+// Check if all fields have been filled in
 function updateButton() {
     const allFilled = Array.from(fields).every(field => field.value.trim() !== "");
+
+    // Disable the button if at least one field is empty
     submitButton.disabled = !allFilled;
 }
 
-// Re-check every time the user types
+// Check the fields whenever the user types something
 fields.forEach(field => field.addEventListener("input", updateButton));
 
-// Start with the button disabled
+// Disable the submit button initially
 updateButton();
 
+// Handle the form submission
 contactForm.addEventListener("submit", function(event) {
 
+    // Prevent the page from refreshing when the form is submitted
     event.preventDefault();
 
+    // Get the values entered by the user and remove extra spaces
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const subject = document.getElementById("subject").value.trim();
     const message = document.getElementById("message").value.trim();
 
+    // Make sure none of the fields are empty
     if (!name || !email || !subject || !message) {
         formMessage.style.color = "red";
         formMessage.textContent = "Please fill in all fields.";
         return;
     }
 
+    // Display a success message
     formMessage.style.color = "green";
-    formMessage.textContent =
-        "Thank you! Your message has been received.";
+    formMessage.textContent = "Thank you! Your message has been received.";
 
+    // Clear the form and disable the button again
     contactForm.reset();
     updateButton();
 });
