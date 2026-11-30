@@ -6,68 +6,9 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Dark scrollbar: thumb color, then track color */
-html {
-    scrollbar-color: #4b5563 #131c31;
-}
-
 body {
     background-color: #f9fafb;
     color: #1f2937;
-}
-
-/* Navbar Styles */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #131c31;
-    padding: 12px 5%;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo a {
-    color: white;
-    font-size: 1.4rem;
-    font-weight: bold;
-    text-decoration: none;
-    display: block;
-    padding: 4px 8px;
-    border-radius: 4px;
-    transition: background-color 0.2s ease;
-}
-
-.logo a:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.logo img {
-    height: 45px;
-    width: auto;
-    display: block;
-    filter: invert(1);
-    mix-blend-mode: screen;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-}
-
-.nav-links li a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s ease;
-}
-
-.nav-links li a:hover {
-    background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Hero Section: text on the left, image on the right */
@@ -285,34 +226,13 @@ footer p {
     animation: fade-up 0.8s ease 0.4s both;
 }
 
-/* 4. Amber underline slides in from the left when hovering a nav link */
-.nav-links li a {
-    position: relative;
-}
-
-.nav-links li a::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 3px;
-    height: 2px;
-    background-color: #f59e0b;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s ease;
-}
-
-.nav-links li a:hover::after {
-    transform: scaleX(1);
-}
-
-/* 5. Soft glow ring pulses from the main button now and then (starts after the fade-in) */
+/* 4. Soft glow ring pulses from the main button now and then (starts after the fade-in) */
 @keyframes pulse {
     0%   { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); }
     30%  { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); }
     100% { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); }
 }
+
 .cta-button.primary {
     animation: pulse 2s ease-out 2s infinite;
 }
@@ -321,7 +241,7 @@ footer p {
     animation: none;
 }
 
-/* 6. "Why shop with us" items fade in as you scroll to them (home.js adds .visible) */
+/* 5. "Why shop with us" items fade in as you scroll to them (home.js adds .visible) */
 .js .feature {
     opacity: 0;
     transform: translateY(30px);

@@ -1,0 +1,94 @@
+/* Shared by every page: navbar and scrollbar.
+   Each page links this file first, then its own stylesheet. */
+
+/* Page basics */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Dark scrollbar: thumb color, then track color */
+html {
+    scrollbar-color: #4b5563 #131c31;
+}
+
+/* Reset applies to the navbar only, so each page's own content keeps the browser's default spacing */
+.navbar,
+.navbar * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #131c31;
+    padding: 12px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo a {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.logo a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    display: block;
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    position: relative;   /* anchor for the underline below */
+}
+
+.nav-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Amber underline slides in from the left when hovering a nav link */
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    background-color: #f59e0b;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+}
