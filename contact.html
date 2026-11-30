@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us</title>
+    <!-- home.css provides the navbar styles, contact.css the page's own styles (must come second) -->
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="home.html"><img src="images/logo.png" alt="Store logo"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="">Products</a></li>
+        <li><a href="">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="">Cart</a></li>
+    </ul>
+</nav>
+
+<main class="contact">
+
+    <h1>Contact Us</h1>
+
+    <p>We would love to hear from you!</p>
+
+    <h3>Our Information</h3>
+
+    <p>Email: info@example.com</p>
+
+    <p>Phone: +20 100 000 0000</p>
+
+    <p>Location: Egypt</p>
+
+    <h3>Send Us a Message</h3>
+
+    <form id="contactForm">
+
+        <label>Name:</label>
+        <input type="text" id="name" required>
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <br><br>
+
+        <label>Subject:</label>
+        <input type="text" id="subject" required>
+
+        <br><br>
+
+        <label>Message:</label>
+        <textarea id="message" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="formMessage"></p>
+
+</main>
+
+<script src="js/contact.js"></script>
+
+</body>
+</html>
