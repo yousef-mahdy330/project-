@@ -1,63 +1,171 @@
-/* Navbar, page font and scrollbar come from common.css */
-
+/* General page background */
 body {
     background-color: #f2f2f2;
-    text-align: center;
 }
 
+/* Main contact section */
 .contact {
-    padding: 40px 20px;
-}
-
-.contact h1 {
-    color: #172b4d;
-}
-
-form {
-    background-color: white;
-    padding: 25px;
-    width: 300px;
+    max-width: 1100px;
     margin: auto;
-    border-radius: 10px;
+    padding: 50px 25px;
 }
 
-form,
+/* Page heading and introduction */
+.contact-header {
+    margin-bottom: 35px;
+}
+
+.contact-header h1 {
+    color: #172b4d;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+/* Arrange contact information and form side by side */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Shared styling for both cards */
+.info-card,
+.form-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Dark background for the contact information card */
+.info-card {
+    background-color: #172b4d;
+    color: white;
+}
+
+.info-card h2,
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* Contact information description */
+.info-description {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Spacing between contact details */
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item h3 {
+    color: #f59e0b;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.info-item p {
+    color: #e5e7eb;
+    margin: 0;
+}
+
+/* Form description and spacing */
+.form-description {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Form labels */
+label {
+    display: block;
+    color: #172b4d;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Shared styling for input fields, dropdown and message box */
 input,
-textarea {
+textarea,
+select {
     box-sizing: border-box;
-}
-
-input, textarea {
-    width: 90%;
-    padding: 10px;
-    margin-top: 10px;
-}
-
-/* Form controls don't inherit the page font by default */
-input, textarea, button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
     font-family: inherit;
+    font-size: 14px;
+    background-color: white;
 }
 
+/* Allow users to resize the message box vertically */
+textarea {
+    resize: vertical;
+}
+
+/* Highlight the field currently being selected */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #f59e0b;
+}
+
+/* Submit button styling */
 button {
+    width: 100%;
     background-color: #f59e0b;
     color: #111827;
     font-weight: bold;
-    padding: 10px 20px;
+    font-size: 15px;
+    padding: 13px;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
 }
 
+/* Darken the button when the user hovers over it */
 button:hover:not(:disabled) {
     background-color: #d97706;
 }
 
-/* Greyed out and unclickable until every field is filled in */
+/* Grey out the button when required fields are empty */
 button:disabled {
     background-color: #d1d5db;
     color: #9ca3af;
     cursor: not-allowed;
 }
 
+/* Success and error messages below the form */
 #formMessage {
     margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Adjust the layout for smaller screens */
+@media (max-width: 700px) {
+    .contact {
+        padding: 30px 15px;
+    }
+
+    /* Stack the two cards vertically */
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-header h1 {
+        font-size: 26px;
+    }
 }

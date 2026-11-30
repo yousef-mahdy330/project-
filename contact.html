@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact Us</title>
-    <!-- common.css: navbar shared by all pages. contact.css: this page's own styles (must come second) -->
+    <title>NileCart - Contact Us</title>
+
+    <!-- Shared navbar styles and contact page styles -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/contact.css">
 </head>
@@ -25,47 +27,83 @@
 
 <main class="contact">
 
-    <h1>Contact Us</h1>
+    <div class="contact-header">
+        <h1>Get in Touch</h1>
+        <p>Have a question or need help? We'd love to hear from you.</p>
+    </div>
 
-    <p>We would love to hear from you!</p>
+    <div class="contact-layout">
 
-    <h3>Our Information</h3>
+        <!-- Contact information -->
+        <section class="info-card">
+            <h2>Contact Information</h2>
+            <p class="info-description">You can reach us through any of the following channels.</p>
 
-    <p>Email: info@example.com</p>
+            <div class="info-item">
+                <h3>Email</h3>
+                <p>info@example.com</p>
+            </div>
 
-    <p>Phone: +20 100 000 0000</p>
+            <div class="info-item">
+                <h3>Phone</h3>
+                <p>+20 100 000 0000</p>
+            </div>
 
-    <p>Location: Egypt</p>
+            <div class="info-item">
+                <h3>Location</h3>
+                <p>Egypt</p>
+            </div>
+        </section>
 
-    <h3>Send Us a Message</h3>
+        <!-- Contact form -->
+        <section class="form-card">
+            <h2>Send Us a Message</h2>
+            <p class="form-description">Fill in the details below and we'll get back to you.</p>
 
-    <form id="contactForm">
+            <form id="contactForm">
 
-        <label>Name:</label>
-        <input type="text" id="name" required>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
 
-        <br><br>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
 
-        <label>Email:</label>
-        <input type="email" id="email" required>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" required>
+                        <option value="" disabled selected>Select a subject</option>
+                        <option value="Technical Issue">Technical Issue</option>
+                        <option value="Order Inquiry">Order Inquiry</option>
+                        <option value="Payment Issue">Payment Issue</option>
+                        <option value="Returns and Refunds">Returns and Refunds</option>
+                        <option value="Product Inquiry">Product Inquiry</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
 
-        <br><br>
+                <!-- Only appears when the user selects Other -->
+                <div class="form-group" id="otherSubjectGroup" hidden>
+                    <label for="otherSubject">Please specify your subject</label>
+                    <input type="text" id="otherSubject" placeholder="Enter your subject" disabled>
+                </div>
 
-        <label>Subject:</label>
-        <input type="text" id="subject" required>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
 
-        <br><br>
+                <button type="submit">Send Message</button>
 
-        <label>Message:</label>
-        <textarea id="message" required></textarea>
+            </form>
 
-        <br><br>
+            <p id="formMessage"></p>
+        </section>
 
-        <button type="submit">Send Message</button>
-
-    </form>
-
-    <p id="formMessage"></p>
+    </div>
 
 </main>
 
