@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products - NileCart</title>
+    <!-- common.css: navbar shared by all pages. products.css: this page's own styles (must come second) -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="home.html"><img src="images/logo.png" alt="Store logo"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="products.html">Products</a></li>
+        <li><a href="">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+        <li><a href="">Cart</a></li>
+    </ul>
+</nav>
+
+<main class="products">
+
+    <div class="products-header">
+        <h1>Products</h1>
+        <p>Browse our electronics, or search and filter to find what you need.</p>
+    </div>
+
+    <!-- Toolbar: search, sort and category buttons (buttons are created by products.js) -->
+    <div class="toolbar">
+        <input type="text" id="search" placeholder="Search products...">
+
+        <select id="sort">
+            <option value="default">Sort by: Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+    </div>
+
+    <div class="category-buttons" id="category-buttons"></div>
+
+    <p class="result-count" id="result-count"></p>
+
+    <!-- Product cards are created by products.js -->
+    <div class="product-grid" id="product-grid"></div>
+
+    <p class="no-results" id="no-results" hidden>No products match your search.</p>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>
