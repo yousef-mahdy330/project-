@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product - NileCart</title>
+    <!-- common.css: navbar shared by all pages. product-detail.css: this page's own styles (must come second) -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="home.html"><img src="images/logo.png" alt="Store logo"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="products.html">Products</a></li>
+        <li><a href="">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+        <li><a href="">Cart</a></li>
+    </ul>
+</nav>
+
+<main class="product-page">
+
+    <a href="products.html" class="back-link">&larr; Back to products</a>
+
+    <!-- The product is chosen from the link (product.html?id=5) and drawn here by product-detail.js -->
+    <div id="product-detail"></div>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/product-detail.js"></script>
+</body>
+</html>
