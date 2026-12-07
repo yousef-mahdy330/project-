@@ -1,0 +1,140 @@
+/* Navbar, page font and scrollbar come from common.css */
+
+body {
+    background-color: #f4f4f4;
+    color: #1f2937;
+}
+
+.product-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 5% 60px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #131c31;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Photo on the left, details on the right */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.detail-image img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.detail-category {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+}
+
+.detail-info h1 {
+    margin: 0 0 10px;
+    font-size: 2rem;
+    color: #131c31;
+}
+
+.detail-rating {
+    margin: 0 0 15px;
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+.detail-price {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #131c31;
+}
+
+.detail-stock {
+    margin: 0 0 20px;
+    font-weight: 500;
+}
+
+.in-stock {
+    color: #16a34a;
+}
+
+.low-stock {
+    color: #d97706;
+}
+
+.out-of-stock {
+    color: #dc2626;
+}
+
+.detail-description {
+    margin: 0 0 20px;
+    line-height: 1.6;
+    color: #374151;
+}
+
+.detail-info h2 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    color: #131c31;
+}
+
+.detail-specs {
+    margin: 0 0 25px;
+    padding-left: 20px;
+    line-height: 1.8;
+    color: #374151;
+}
+
+.add-button {
+    padding: 12px 30px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #111827;
+    background-color: #f59e0b;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-button:hover:not(:disabled) {
+    background-color: #d97706;
+}
+
+.add-button:disabled {
+    background-color: #d1d5db;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.add-button.added {
+    background-color: #16a34a;
+    color: white;
+}
+
+.not-found {
+    padding: 40px;
+    text-align: center;
+    font-size: 1.1rem;
+    background-color: white;
+    border-radius: 12px;
+}
