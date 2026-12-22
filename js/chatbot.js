@@ -166,3 +166,53 @@ toggleButton.addEventListener("click", () => {
 closeButton.addEventListener("click", () => {
     panel.hidden = true;
 });
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function addMessage(text, sender) {
+    const bubble = document.createElement("div");
+    bubble.className = `chat-bubble ${sender}`;
+    bubble.textContent = text;
+
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+
+    return bubble;
+}
+
+function addProductCards(ids) {
+    const list = document.createElement("div");
+    list.className = "chat-products";
+
+    ids.forEach(id => {
+        const product = catalog.find(item => item.id === id);
+        if (!product) return;
+
+        const card = document.createElement("a");
+        card.className = "chat-product";
+        card.href = `${PRODUCT_PAGE}?id=${product.id}`;
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+
+        image.addEventListener("error", () => {
+            if (typeof PLACEHOLDER !== "undefined") image.src = PLACEHOLDER;
+        }, { once: true });
+
+        const info = document.createElement("span");
+        info.className = "chat-product-info";
+
+        const name = document.createElement("strong");
+        name.textContent = product.name;
+
+        const price = document.createElement("span");
+        price.textContent = `${product.price.toLocaleString("en-US")} EGP`;
+
+        info.append(name, price);
+        card.append(image, info);
+        list.appendChild(card);
+    });
+
+    messages.appendChild(list);
+    messages.scrollTop = messages.scrollHeight;
+}
