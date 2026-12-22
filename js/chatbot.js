@@ -216,3 +216,57 @@ function addProductCards(ids) {
     messages.appendChild(list);
     messages.scrollTop = messages.scrollHeight;
 }
+function setOptions(options) {
+    optionsArea.innerHTML = "";
+
+    options.forEach(option => {
+        if (option.href) {
+            const link = document.createElement("a");
+            link.className = "chat-option link";
+            link.href = option.href;
+            link.textContent = option.label;
+
+            optionsArea.appendChild(link);
+        } else {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "chat-option";
+            button.textContent = option.label;
+
+            button.addEventListener("click", () => pickOption(option));
+
+            optionsArea.appendChild(button);
+        }
+    });
+}
+async function showNode(id) {
+    busy = true;
+    setOptions([]);
+
+    const typing = addMessage("Typing...", "bot typing");
+    await wait(350);
+    typing.remove();
+
+    const node = typeof flow[id] === "function" ? flow[id]() : flow[id];
+
+    addMessage(node.message, "bot");
+
+    if (node.productIds) addProductCards(node.productIds);
+
+    setOptions(node.options);
+
+    busy = false;
+}
+
+function pickOption(option) {
+    if (busy) return;
+
+    addMessage(option.label, "user");
+
+    if (option.onPick) option.onPick();
+
+    showNode(option.next);
+}
+
+// Start the assistant
+showNode("start");
