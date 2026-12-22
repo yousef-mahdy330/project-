@@ -75,3 +75,58 @@ const flow = {
         ]
     }
 };
+// Find a product: category, budget, then recommendations
+category: () => ({
+    message: "What kind of product are you looking for?",
+    options: [
+        ...categories.map(category => ({
+            label: category,
+            next: "budget",
+            onPick: () => { choice.category = category; }
+        })),
+        backToMenu
+    ]
+}),
+
+budget: () => ({
+    message: `Great. What's your budget for ${choice.category}?`,
+    options: [
+        ...BUDGETS.map(budget => ({
+            label: budget.label,
+            next: "results",
+            onPick: () => { choice.budget = budget; }
+        })),
+        { label: "Choose another category", next: "category" }
+    ]
+}),
+
+results: () => {
+    const matches = catalog
+        .filter(product => product.stock > 0)
+        .filter(product => product.category === choice.category)
+        .filter(product => choice.budget.test(product.price))
+        .sort((a, b) => b.rating - a.rating)
+        .slice(0, 3);
+
+    if (matches.length === 0) {
+        return {
+            message: `I couldn't find any ${choice.category} in that budget. Want to try something else?`,
+            options: [
+                { label: "Change budget", next: "budget" },
+                { label: "Change category", next: "category" },
+                backToMenu
+            ]
+        };
+    }
+
+    return {
+        message: `Top picks in ${choice.category} (${choice.budget.label}):`,
+        productIds: matches.map(product => product.id),
+        options: [
+            { label: "Change budget", next: "budget" },
+            { label: "Other categories", next: "category" },
+            { label: "Browse all products", href: PRODUCTS_PAGE },
+            backToMenu
+        ]
+    };
+}
