@@ -130,3 +130,39 @@ results: () => {
         ]
     };
 }
+const widget = document.createElement("div");
+widget.className = "chat-widget";
+
+widget.innerHTML = `
+    <button class="chat-toggle" aria-label="Open shopping assistant">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+    </button>
+    <div class="chat-panel" hidden>
+        <div class="chat-header">
+            <span>Shopping assistant</span>
+            <button class="chat-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="chat-messages"></div>
+        <div class="chat-options"></div>
+    </div>
+`;
+
+document.body.appendChild(widget);
+
+const toggleButton = widget.querySelector(".chat-toggle");
+const panel = widget.querySelector(".chat-panel");
+const closeButton = widget.querySelector(".chat-close");
+const messages = widget.querySelector(".chat-messages");
+const optionsArea = widget.querySelector(".chat-options");
+
+let busy = false;
+
+toggleButton.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+});
+
+closeButton.addEventListener("click", () => {
+    panel.hidden = true;
+});
