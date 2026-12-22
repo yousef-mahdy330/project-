@@ -25,3 +25,21 @@
 .chat-toggle:hover {
     background-color: #1f2d4d;
 }
+/* The chat window */
+.chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 70px;
+    display: flex;
+    flex-direction: column;
+    width: 340px;
+    height: 500px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.chat-panel[hidden] {
+    display: none;
+}
