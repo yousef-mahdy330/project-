@@ -16,3 +16,62 @@ const BUDGETS = [
     { label: "Over 5,000 EGP", test: price => price > 5000 },
     { label: "Any budget", test: () => true }
 ];
+const backToMenu = { label: "Back to menu", next: "menu" };
+
+const mainOptions = [
+    { label: "Find a product", next: "category" },
+    { label: "Shipping and delivery", next: "shipping" },
+    { label: "Returns and refunds", next: "returns" },
+    { label: "Payment methods", next: "payment" },
+    { label: "Warranty", next: "warranty" },
+    { label: "Track my order", next: "tracking" },
+    { label: "Contact us", next: "contact" }
+].filter(option => option.next !== "category" || catalog.length > 0);
+
+const flow = {
+    start: {
+        message: "Hi! I'm the NileCart assistant. What can I help you with?",
+        options: mainOptions
+    },
+
+    menu: {
+        message: "Is there anything else I can help you with?",
+        options: mainOptions
+    },
+
+    shipping: {
+        message: "We deliver across Egypt. Orders usually arrive within 2 to 4 working days, and delivery is free on orders over 1,000 EGP.",
+        options: [backToMenu]
+    },
+
+    returns: {
+        message: "You can return most items within 14 days of delivery, as long as they're unused and in their original packaging. Contact us with your order number and we'll arrange the pickup and your refund.",
+        options: [backToMenu]
+    },
+
+    payment: {
+        message: "You can pay by credit or debit card, or with cash on delivery.",
+        options: [backToMenu]
+    },
+
+    warranty: {
+        message: "Our electronics come with a 1-year warranty. Keep your invoice, because you'll need it to make a claim.",
+        options: [backToMenu]
+    },
+
+    tracking: {
+        message: "Order tracking isn't available yet. If you need an update on an order, contact us and have your order number ready.",
+        options: [
+            { label: "Contact us", next: "contact" },
+            backToMenu
+        ]
+    },
+
+    contact: {
+        message: "You can reach us at info@example.com or +20 100 000 0000. We're happy to help.",
+        options: [
+            { label: "Open the contact page", href: CONTACT_PAGE },
+            backToMenu
+        ]
+    }
+};
