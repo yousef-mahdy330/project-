@@ -139,3 +139,35 @@
 .chat-product-info strong {
     color: #131c31;
 }
+/* Buttons the customer clicks */
+.chat-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 170px;
+    padding: 12px 14px;
+    overflow-y: auto;
+    background-color: white;
+    border-top: 1px solid #e5e7eb;
+}
+
+.chat-options:empty {
+    display: none;
+}
+
+.chat-option {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #131c31;
+    text-decoration: none;
+    background-color: white;
+    border: 1px solid #131c31;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.chat-option:hover {
+    color: white;
+    background-color: #131c31;
+}
