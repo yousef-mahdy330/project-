@@ -7,3 +7,21 @@
     z-index: 200;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+.chat-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-left: auto;
+    background-color: #131c31;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.chat-toggle:hover {
+    background-color: #1f2d4d;
+}
