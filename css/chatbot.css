@@ -171,3 +171,14 @@
     color: white;
     background-color: #131c31;
 }
+/* Buttons that open another page */
+.chat-option.link {
+    color: #111827;
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.chat-option.link:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+}
