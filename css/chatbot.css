@@ -43,3 +43,21 @@
 .chat-panel[hidden] {
     display: none;
 }
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #131c31;
+}
+
+.chat-close {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
