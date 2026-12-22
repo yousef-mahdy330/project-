@@ -1,32 +1,42 @@
-const PRODUCT_PAGE = "product.html";
+// Shopping assistant: a guided chat with fixed buttons and ready-made answers.
+// Needs data.js (the product list) to be loaded first.
+//
+// The whole conversation lives in the "flow" object below. To change an answer, edit its message.
+// Each step ("node") has a message and a list of buttons. A button can:
+//   next    - go to another step
+//   href    - open a page
+//   onPick  - remember a choice first (used by the Find a product steps)
+
+const PRODUCT_PAGE = "product.html";     // the page that shows a single product
 const PRODUCTS_PAGE = "products.html";
 const CONTACT_PAGE = "contact.html";
 
-// Product data
+// ---------- Product data (from data.js) ----------
 const catalog = typeof products !== "undefined" ? products : [];
 const categories = [...new Set(catalog.map(product => product.category))];
 
-// Customer choices
+// What the customer picked in the Find a product steps
 const choice = { category: null, budget: null };
 
-// Budget options
 const BUDGETS = [
-    { label: "Under 1,000 EGP", test: price => price < 1000 },
+    { label: "Under 1,000 EGP",    test: price => price < 1000 },
     { label: "1,000 to 5,000 EGP", test: price => price >= 1000 && price <= 5000 },
-    { label: "Over 5,000 EGP", test: price => price > 5000 },
-    { label: "Any budget", test: () => true }
+    { label: "Over 5,000 EGP",     test: price => price > 5000 },
+    { label: "Any budget",         test: () => true }
 ];
+
+// ---------- The conversation (EDIT THE ANSWERS HERE) ----------
 const backToMenu = { label: "Back to menu", next: "menu" };
 
 const mainOptions = [
-    { label: "Find a product", next: "category" },
+    { label: "Find a product",        next: "category" },
     { label: "Shipping and delivery", next: "shipping" },
-    { label: "Returns and refunds", next: "returns" },
-    { label: "Payment methods", next: "payment" },
-    { label: "Warranty", next: "warranty" },
-    { label: "Track my order", next: "tracking" },
-    { label: "Contact us", next: "contact" }
-].filter(option => option.next !== "category" || catalog.length > 0);
+    { label: "Returns and refunds",   next: "returns" },
+    { label: "Payment methods",       next: "payment" },
+    { label: "Warranty",              next: "warranty" },
+    { label: "Track my order",        next: "tracking" },
+    { label: "Contact us",            next: "contact" }
+].filter(option => option.next !== "category" || catalog.length > 0);   // no product flow without products
 
 const flow = {
     start: {
@@ -73,66 +83,69 @@ const flow = {
             { label: "Open the contact page", href: CONTACT_PAGE },
             backToMenu
         ]
-    }
-};
-// Find a product: category, budget, then recommendations
-category: () => ({
-    message: "What kind of product are you looking for?",
-    options: [
-        ...categories.map(category => ({
-            label: category,
-            next: "budget",
-            onPick: () => { choice.category = category; }
-        })),
-        backToMenu
-    ]
-}),
+    },
 
-budget: () => ({
-    message: `Great. What's your budget for ${choice.category}?`,
-    options: [
-        ...BUDGETS.map(budget => ({
-            label: budget.label,
-            next: "results",
-            onPick: () => { choice.budget = budget; }
-        })),
-        { label: "Choose another category", next: "category" }
-    ]
-}),
+    // ----- Find a product: category, then budget, then the top picks -----
+    category: () => ({
+        message: "What kind of product are you looking for?",
+        options: [
+            ...categories.map(category => ({
+                label: category,
+                next: "budget",
+                onPick: () => { choice.category = category; }
+            })),
+            backToMenu
+        ]
+    }),
 
-results: () => {
-    const matches = catalog
-        .filter(product => product.stock > 0)
-        .filter(product => product.category === choice.category)
-        .filter(product => choice.budget.test(product.price))
-        .sort((a, b) => b.rating - a.rating)
-        .slice(0, 3);
+    budget: () => ({
+        message: `Great. What's your budget for ${choice.category}?`,
+        options: [
+            ...BUDGETS.map(budget => ({
+                label: budget.label,
+                next: "results",
+                onPick: () => { choice.budget = budget; }
+            })),
+            { label: "Choose another category", next: "category" }
+        ]
+    }),
 
-    if (matches.length === 0) {
+    results: () => {
+        // In stock, in the chosen category and budget, best rated first, top 3
+        const matches = catalog
+            .filter(product => product.stock > 0)
+            .filter(product => product.category === choice.category)
+            .filter(product => choice.budget.test(product.price))
+            .sort((a, b) => b.rating - a.rating)
+            .slice(0, 3);
+
+        if (matches.length === 0) {
+            return {
+                message: `I couldn't find any ${choice.category} in that budget. Want to try something else?`,
+                options: [
+                    { label: "Change budget", next: "budget" },
+                    { label: "Change category", next: "category" },
+                    backToMenu
+                ]
+            };
+        }
+
         return {
-            message: `I couldn't find any ${choice.category} in that budget. Want to try something else?`,
+            message: `Top picks in ${choice.category} (${choice.budget.label}):`,
+            productIds: matches.map(product => product.id),
             options: [
                 { label: "Change budget", next: "budget" },
-                { label: "Change category", next: "category" },
+                { label: "Other categories", next: "category" },
+                { label: "Browse all products", href: PRODUCTS_PAGE },
                 backToMenu
             ]
         };
     }
+};
 
-    return {
-        message: `Top picks in ${choice.category} (${choice.budget.label}):`,
-        productIds: matches.map(product => product.id),
-        options: [
-            { label: "Change budget", next: "budget" },
-            { label: "Other categories", next: "category" },
-            { label: "Browse all products", href: PRODUCTS_PAGE },
-            backToMenu
-        ]
-    };
-}
+// ---------- Build the widget ----------
 const widget = document.createElement("div");
 widget.className = "chat-widget";
-
 widget.innerHTML = `
     <button class="chat-toggle" aria-label="Open shopping assistant">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -146,9 +159,9 @@ widget.innerHTML = `
         </div>
         <div class="chat-messages"></div>
         <div class="chat-options"></div>
+        <!-- A text box for talking to staff can be added here later -->
     </div>
 `;
-
 document.body.appendChild(widget);
 
 const toggleButton = widget.querySelector(".chat-toggle");
@@ -157,7 +170,7 @@ const closeButton = widget.querySelector(".chat-close");
 const messages = widget.querySelector(".chat-messages");
 const optionsArea = widget.querySelector(".chat-options");
 
-let busy = false;
+let busy = false;   // true while the bot is "typing", so buttons can't be double-clicked
 
 toggleButton.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
@@ -166,16 +179,16 @@ toggleButton.addEventListener("click", () => {
 closeButton.addEventListener("click", () => {
     panel.hidden = true;
 });
+
+// ---------- Showing things in the chat ----------
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function addMessage(text, sender) {
     const bubble = document.createElement("div");
     bubble.className = `chat-bubble ${sender}`;
     bubble.textContent = text;
-
     messages.appendChild(bubble);
     messages.scrollTop = messages.scrollHeight;
-
     return bubble;
 }
 
@@ -194,7 +207,7 @@ function addProductCards(ids) {
         const image = document.createElement("img");
         image.src = product.image;
         image.alt = product.name;
-
+        // If the project has a placeholder image (data.js), use it for missing photos
         image.addEventListener("error", () => {
             if (typeof PLACEHOLDER !== "undefined") image.src = PLACEHOLDER;
         }, { once: true });
@@ -216,43 +229,43 @@ function addProductCards(ids) {
     messages.appendChild(list);
     messages.scrollTop = messages.scrollHeight;
 }
+
 function setOptions(options) {
     optionsArea.innerHTML = "";
 
     options.forEach(option => {
         if (option.href) {
+            // A link to another page
             const link = document.createElement("a");
             link.className = "chat-option link";
             link.href = option.href;
             link.textContent = option.label;
-
             optionsArea.appendChild(link);
         } else {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "chat-option";
             button.textContent = option.label;
-
             button.addEventListener("click", () => pickOption(option));
-
             optionsArea.appendChild(button);
         }
     });
 }
+
+// ---------- Moving through the conversation ----------
 async function showNode(id) {
     busy = true;
-    setOptions([]);
+    setOptions([]);   // hide the buttons while the bot types
 
     const typing = addMessage("Typing...", "bot typing");
     await wait(350);
     typing.remove();
 
+    // A step is either a ready object or a function that builds one (for the product steps)
     const node = typeof flow[id] === "function" ? flow[id]() : flow[id];
 
     addMessage(node.message, "bot");
-
     if (node.productIds) addProductCards(node.productIds);
-
     setOptions(node.options);
 
     busy = false;
@@ -262,11 +275,9 @@ function pickOption(option) {
     if (busy) return;
 
     addMessage(option.label, "user");
-
     if (option.onPick) option.onPick();
-
     showNode(option.next);
 }
 
-// Start the assistant
+// ---------- Start ----------
 showNode("start");
