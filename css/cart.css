@@ -1,0 +1,150 @@
+/* Styles for the cart page and the checkout page.
+   The navbar, page font and scrollbar come from common.css. */
+
+body {
+    background-color: #f4f4f4;
+    color: #1f2937;
+}
+
+/* ---------- Banner at the top, with the shopping icon pattern ---------- */
+.page-banner {
+    position: relative;
+    padding: 45px 5% 40px;
+    color: white;
+    background-color: #131c31;
+    overflow: hidden;
+}
+
+.page-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22 fill=%22none%22 stroke=%22%238da2c9%22 stroke-opacity=%220.2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(14 14) scale(1.5)%22%3E%3Cpath d=%22M3 4h3l2.5 11h9.5l2-8H7%22/%3E%3Ccircle cx=%2210%22 cy=%2219%22 r=%221.5%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%221.5%22/%3E%3C/g%3E%3Cg transform=%22translate(96 16) rotate(15 12 12) scale(1.4)%22%3E%3Cpath d=%22M3 11.5V4h7.5L21 14.5 14.5 21z%22/%3E%3Ccircle cx=%227.5%22 cy=%228%22 r=%221.3%22/%3E%3C/g%3E%3Cg transform=%22translate(18 96) rotate(-10 12 12) scale(1.4)%22%3E%3Cpath d=%22M5 8h14l-1 12H6z%22/%3E%3Cpath d=%22M9 8V6a3 3 0 0 1 6 0v2%22/%3E%3C/g%3E%3Cg transform=%22translate(98 96) scale(1.4)%22%3E%3Cpath d=%22M3 8l9-5 9 5v8l-9 5-9-5z%22/%3E%3Cpath d=%22M3 8l9 5 9-5M12 13v8%22/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    mask-image: linear-gradient(to left, black 0%, transparent 65%);   /* icons on the right, text stays clean */
+    animation: drift 40s linear infinite;
+}
+
+.page-banner > * {
+    position: relative;
+}
+
+.page-banner h1 {
+    margin: 0 0 8px;
+    font-size: 2.3rem;
+}
+
+.page-banner p {
+    margin: 0 0 25px;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+}
+
+@keyframes drift {
+    from { background-position: 0 0; }
+    to   { background-position: 160px 160px; }
+}
+
+/* Cart > Checkout > Confirmation */
+.steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.step:not(:last-child)::after {
+    content: "";
+    width: 40px;
+    height: 2px;
+    margin-left: 4px;
+    background-color: #475569;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 2px solid #475569;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.step.active {
+    color: white;
+}
+
+.step.active .step-number {
+    color: #111827;
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.step.done {
+    color: #cbd5e1;
+}
+
+.step.done .step-number {
+    font-size: 0;
+    color: white;
+    background-color: #16a34a;
+    border-color: #16a34a;
+}
+
+.step.done .step-number::before {
+    content: "\2713";
+    font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: block;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button.primary {
+    color: #111827;
+    background-color: #f59e0b;
+}
+
+.button.primary:hover {
+    background-color: #d97706;
+}
+
+.button.secondary {
+    color: #131c31;
+    background-color: white;
+    border-color: #131c31;
+}
+
+.button.secondary:hover {
+    color: white;
+    background-color: #131c31;
+}
