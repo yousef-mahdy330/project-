@@ -287,3 +287,133 @@ body {
 @keyframes item-out {
     to { opacity: 0; transform: translateX(60px); }
 }
+/* ---------- Order summary (cart and checkout) ---------- */
+.cart-summary {
+    position: sticky;
+    top: 90px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.cart-summary h2 {
+    margin: 0 0 18px;
+    font-size: 1.3rem;
+    color: #131c31;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #4b5563;
+}
+
+.summary-row.total {
+    margin-top: 16px;
+    padding-top: 16px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #131c31;
+    border-top: 1px solid #e5e7eb;
+}
+
+.summary-row.total span:last-child.pop {
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.shipping-progress {
+    margin: 18px 0 22px;
+}
+
+.shipping-progress p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.progress-track {
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #f59e0b;
+    border-radius: 4px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+    animation: bar-in 0.8s ease;
+}
+
+.progress-bar.full {
+    background-color: #16a34a;
+}
+
+@keyframes bar-in {
+    from { width: 0; }
+}
+
+.cart-summary .button {
+    margin-bottom: 10px;
+}
+
+.clear-button {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #6b7280;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.clear-button:hover,
+.clear-button.confirm {
+    color: #dc2626;
+}
+
+/* ---------- Empty cart ---------- */
+.empty-cart {
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 50px 30px;
+    text-align: center;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+.empty-cart h2 {
+    margin: 15px 0 8px;
+    color: #131c31;
+}
+
+.empty-cart p {
+    margin: 0 0 25px;
+    color: #6b7280;
+}
+
+.empty-cart .button {
+    display: inline-block;
+}
