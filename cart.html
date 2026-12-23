@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Cart - NileCart</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="home.html"><img src="images/logo.png" alt="Store logo"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="cart.html">Cart<span class="cart-badge" hidden>0</span></a></li>
+    </ul>
+</nav>
+
+<header class="page-banner">
+    <h1>Your Cart</h1>
+    <p id="banner-text"></p>
+    <ol class="steps">
+        <li class="step active"><span class="step-number">1</span>Cart</li>
+        <li class="step"><span class="step-number">2</span>Checkout</li>
+        <li class="step"><span class="step-number">3</span>Confirmation</li>
+    </ol>
+</header>
+
+<main class="cart-page">
+    <!-- The items and the order summary are drawn here by cart-page.js -->
+    <div id="cart-content"></div>
+</main>
+
+<script src="js/data.js"></script>
+</body>
+</html>
