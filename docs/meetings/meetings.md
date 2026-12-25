@@ -318,6 +318,6 @@ The team reviewed the overall NileCart development process, including frontend d
 
 Final Project Status: completed
 
-Live Application: [Deployment URL]
+Live Application: [[Deployment URL](https://mohamed5722.pythonanywhere.com/)]
 
 Next Steps: Complete any remaining tasks and prepare for the final project discussion.
