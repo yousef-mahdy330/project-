@@ -1,40 +1,51 @@
 # NileCart
 
-NileCart is a demo-stage university project for an e-commerce website designed to provide an accessible and affordable online shopping experience for customers across Egypt.
-
-This is a front-end prototype developed to demonstrate the website's layout, visual design, navigation, and basic user interactions.
+NileCart is a demo e-commerce website built as a university project. It presents an online shopping experience for customers in Egypt, with a responsive storefront and a small Django backend.
 
 ## Pages
 
-- **Home** - Hero section, store highlights, and featured benefits
-- **About Us** - NileCart's mission, story, and values
-- **Contact Us** - Contact details and an interactive message form
+- **Home** (`/` or `/home.html`) — hero section, store highlights, and featured products
+- **Products** (`/products.html`) — browse the product catalog
+- **Product details** (`/product.html`) — view an individual product
+- **Cart** (`/cart.html`) — review, update, or clear the session cart
+- **About** (`/about.html`) — the store's mission and story
+- **Contact** (`/contact.html`) — contact details and a client-side message form
 
 ## Features
 
-- Responsive page layouts
-- Shared navigation bar
-- Animated home-page sections
-- Contact form validation
-- Custom subject field for "Other" messages
-- Client-side success and error feedback
+- Responsive layouts with shared navigation
+- Product catalog and product details loaded from the Django API
+- Session-based cart with quantity and stock handling
+- Django admin management for products, orders, and contact messages
+- Contact form validation and browser-side success feedback
+- Home page animations and a basic chatbot interface
 
-## Technologies
+## Technology
 
-- HTML5
-- CSS3
-- JavaScript
+- Python and Django
+- SQLite
+- HTML, CSS, and vanilla JavaScript
 
-## Getting Started
+## Run locally
 
-```
-pip install -r requirements.txt
+Python 3.10 or newer is recommended. From the project directory, install Django and initialize the database:
+
+```powershell
+python -m pip install Django
 python manage.py migrate
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. Run `python manage.py createsuperuser` to manage products at `/admin/`.
+Open <http://127.0.0.1:8000/> in your browser. The initial migration seeds the product catalog.
 
-## Project Status
+To manage the catalog in Django admin, create an administrator account and sign in at <http://127.0.0.1:8000/admin/>:
 
-Demo-stage university project. Products and the cart are served by Django. Checkout, payments, accounts and saving contact messages are not implemented yet.
+```powershell
+python manage.py createsuperuser
+```
+
+## API
+
+- `GET /api/products/` returns active products.
+- `GET /api/cart/` returns the current session cart.
+- `POST /api/cart/` accepts JSON actions: `{"action":"add","id":1}`, `{"action":"set","id":1,"quantity":2}`, and `{"action":"clear"}`.
