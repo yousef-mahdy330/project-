@@ -2,6 +2,8 @@
 
 NileCart is a demo e-commerce website built as a university project. It presents an online shopping experience for customers in Egypt, with a responsive storefront and a small Django backend.
 
+Deployment URL: https://mohamed5722.pythonanywhere.com/
+
 ## Pages
 
 - **Home** (`/` or `/home.html`) — hero section, store highlights, and featured products
