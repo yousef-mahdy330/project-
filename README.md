@@ -27,11 +27,14 @@ This is a front-end prototype developed to demonstrate the website's layout, vis
 
 ## Getting Started
 
-No installation or build process is required.
+```
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-1. Clone or download this repository.
-2. Open `home.html` in a web browser.
+Open http://127.0.0.1:8000/. Run `python manage.py createsuperuser` to manage products at `/admin/`.
 
 ## Project Status
 
-NileCart is currently in the **demo stage** as a university project. Product listings, shopping cart functionality, payments, account management, and backend services are not yet implemented.
+Demo-stage university project. Products and the cart are served by Django. Checkout, payments, accounts and saving contact messages are not implemented yet.

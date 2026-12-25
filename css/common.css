@@ -90,3 +90,16 @@ html {
 .nav-links li a:hover::after {
     transform: scaleX(1);
 }
+
+.nav-links .cart-badge {
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background-color: #f59e0b;
+    color: #131c31;
+    font-size: 0.75rem;
+}
+
+.nav-links .cart-badge[hidden] {
+    display: none;
+}

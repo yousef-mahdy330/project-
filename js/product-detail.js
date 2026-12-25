@@ -3,17 +3,20 @@
 const detail = document.getElementById("product-detail");
 
 const id = Number(new URLSearchParams(window.location.search).get("id"));
-const product = products.find(item => item.id === id);
-
-if (product) {
-    showProduct(product);
-} else {
-    document.title = "Product not found - NileCart";
-    detail.innerHTML = `
-        <p class="not-found">Sorry, we couldn't find that product.
-        <a href="products.html">Browse all products</a></p>
-    `;
-}
+productsReady
+    .then(() => {
+        const product = products.find(item => item.id === id);
+        if (product) {
+            showProduct(product);
+        } else {
+            document.title = "Product not found - NileCart";
+            detail.innerHTML = `
+                <p class="not-found">Sorry, we couldn't find that product.
+                <a href="products.html">Browse all products</a></p>
+            `;
+        }
+    })
+    .catch(() => { detail.textContent = "We couldn't load this product. Refresh to try again."; });
 
 function showProduct(product) {
     document.title = `${product.name} - NileCart`;
@@ -66,15 +69,6 @@ function showProduct(product) {
         event.target.src = PLACEHOLDER;
     }, { once: true });
 
-    // Add to cart feedback (there's no cart page yet, so it only confirms the click)
     const addButton = detail.querySelector(".add-button");
-    addButton.addEventListener("click", () => {
-        addButton.textContent = "Added ✓";
-        addButton.classList.add("added");
-
-        setTimeout(() => {
-            addButton.textContent = "Add to cart";
-            addButton.classList.remove("added");
-        }, 1500);
-    });
+    addButton.addEventListener("click", () => addToCart(product.id, addButton));
 }

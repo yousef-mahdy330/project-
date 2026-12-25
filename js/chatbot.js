@@ -13,7 +13,7 @@ const CONTACT_PAGE = "contact.html";
 
 // ---------- Product data (from data.js) ----------
 const catalog = typeof products !== "undefined" ? products : [];
-const categories = [...new Set(catalog.map(product => product.category))];
+const categories = [];   // filled once the products have loaded
 
 // What the customer picked in the Find a product steps
 const choice = { category: null, budget: null };
@@ -36,7 +36,7 @@ const mainOptions = [
     { label: "Warranty",              next: "warranty" },
     { label: "Track my order",        next: "tracking" },
     { label: "Contact us",            next: "contact" }
-].filter(option => option.next !== "category" || catalog.length > 0);   // no product flow without products
+];
 
 const flow = {
     start: {
@@ -280,4 +280,7 @@ function pickOption(option) {
 }
 
 // ---------- Start ----------
-showNode("start");
+productsReady
+    .then(() => categories.push(...new Set(catalog.map(product => product.category))))
+    .catch(() => {})
+    .finally(() => showNode("start"));

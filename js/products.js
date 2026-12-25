@@ -47,7 +47,7 @@ function createCard(product) {
                 <p class="product-category">${product.category}</p>
                 <h3 class="product-name"><a href="${link}">${product.name}</a></h3>
                 <p class="product-price">${product.price.toLocaleString("en-US")} EGP</p>
-                <button class="add-button" ${outOfStock ? "disabled" : ""}>
+                <button class="add-button" data-id="${product.id}" ${outOfStock ? "disabled" : ""}>
                     ${outOfStock ? "Out of stock" : "Add to cart"}
                 </button>
             </div>
@@ -86,24 +86,19 @@ function showProducts() {
     });
 }
 
-// ---------- Add to cart feedback ----------
-// (There's no cart page yet, so the button only confirms the click.)
+// ---------- Add to cart ----------
 grid.addEventListener("click", event => {
     const button = event.target.closest(".add-button");
-    if (!button) return;
-
-    button.textContent = "Added ✓";
-    button.classList.add("added");
-
-    setTimeout(() => {
-        button.textContent = "Add to cart";
-        button.classList.remove("added");
-    }, 1500);
+    if (button) addToCart(Number(button.dataset.id), button);
 });
 
 // ---------- Start ----------
 searchInput.addEventListener("input", showProducts);
 sortSelect.addEventListener("change", showProducts);
 
-createCategoryButtons();
-showProducts();
+productsReady
+    .then(() => {
+        createCategoryButtons();
+        showProducts();
+    })
+    .catch(() => { resultCount.textContent = "We couldn't load the products. Refresh to try again."; });
