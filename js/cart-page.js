@@ -36,7 +36,7 @@ function draw(cart) {
             <button class="remove-button" data-id="${item.id}" data-quantity="0" aria-label="Remove">&times;</button>
         </div>`).join("");
 
-    const free = cart.subtotal > FREE_SHIPPING;
+    const free = cart.subtotal >= FREE_SHIPPING;
     content.innerHTML = `
         <div class="cart-layout">
             <div class="cart-items">${rows}</div>
@@ -44,9 +44,10 @@ function draw(cart) {
                 <h2>Order summary</h2>
                 <div class="summary-row total"><span>Subtotal</span><span>${money(cart.subtotal)}</span></div>
                 <div class="shipping-progress">
-                    <p>${free ? "You get free delivery" : `Delivery is free on orders over ${money(FREE_SHIPPING)}`}</p>
+                    <p>${free ? "You get free delivery" : `Delivery is free on orders of ${money(FREE_SHIPPING)} or more`}</p>
                     <div class="progress-track"><div class="progress-bar ${free ? "full" : ""}" style="width: ${Math.min(100, cart.subtotal / FREE_SHIPPING * 100)}%"></div></div>
                 </div>
+                <a class="button primary" href="checkout.html">Continue to checkout</a>
                 <button class="clear-button" data-clear>Clear cart</button>
             </aside>
         </div>`;

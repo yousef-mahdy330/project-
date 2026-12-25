@@ -8,6 +8,7 @@ NileCart is a demo e-commerce website built as a university project. It presents
 - **Products** (`/products.html`) — browse the product catalog
 - **Product details** (`/product.html`) — view an individual product
 - **Cart** (`/cart.html`) — review, update, or clear the session cart
+- **Checkout** (`/checkout.html`) — enter delivery details and place a cash-on-delivery order
 - **About** (`/about.html`) — the store's mission and story
 - **Contact** (`/contact.html`) — contact details and a client-side message form
 
@@ -16,6 +17,8 @@ NileCart is a demo e-commerce website built as a university project. It presents
 - Responsive layouts with shared navigation
 - Product catalog and product details loaded from the Django API
 - Session-based cart with quantity and stock handling
+- Checkout creates saved orders and order items, checks stock, then clears the cart
+- Free delivery for orders of 1,000 EGP or more; otherwise delivery is 50 EGP
 - Django admin management for products, orders, and contact messages
 - Contact form validation and browser-side success feedback
 - Home page animations and a basic chatbot interface
@@ -49,3 +52,4 @@ python manage.py createsuperuser
 - `GET /api/products/` returns active products.
 - `GET /api/cart/` returns the current session cart.
 - `POST /api/cart/` accepts JSON actions: `{"action":"add","id":1}`, `{"action":"set","id":1,"quantity":2}`, and `{"action":"clear"}`.
+- `POST /api/checkout/` accepts JSON fields `name`, `email`, `phone`, and `address`; it validates the session cart and creates a cash-on-delivery order.

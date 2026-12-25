@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout - NileCart</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo"><a href="home.html"><img src="images/logo.png" alt="NileCart home"></a></div>
+    <ul class="nav-links">
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="cart.html">Cart<span class="cart-badge" hidden>0</span></a></li>
+    </ul>
+</nav>
+
+<header class="page-banner">
+    <h1 id="checkout-title">Checkout</h1>
+    <p id="banner-text">Enter your delivery details to place your order.</p>
+    <ol class="steps" aria-label="Order progress">
+        <li class="step done"><span class="step-number">1</span>Cart</li>
+        <li class="step active"><span class="step-number">2</span>Checkout</li>
+        <li class="step"><span class="step-number">3</span>Confirmation</li>
+    </ol>
+</header>
+
+<main class="cart-page" id="checkout-content">
+    <p class="checkout-loading">Loading your order summary…</p>
+</main>
+
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
