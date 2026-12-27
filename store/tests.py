@@ -23,7 +23,7 @@ class StoreAPITests(TestCase):
             is_active=True,
         )
 
-    # Helper: send JSON data through a POST request.
+    # Helper function for sending JSON POST requests.
     def post_json(self, url, data):
         return self.client.post(
             url,
@@ -31,7 +31,7 @@ class StoreAPITests(TestCase):
             content_type="application/json",
         )
 
-    # Helper: place products and quantities into the session cart.
+    # Helper function for setting the shopping cart session.
     def set_cart(self, cart):
         session = self.client.session
         session["cart"] = cart
@@ -41,7 +41,7 @@ class StoreAPITests(TestCase):
     # PRODUCT TESTS
     # --------------------------------------------------
 
-    # 1. Check that the product list only returns active products.
+    # 1. Check that only active products are returned.
     def test_product_list_returns_active_products(self):
         Product.objects.create(
             name="Inactive Product",
@@ -53,14 +53,25 @@ class StoreAPITests(TestCase):
         response = self.client.get("/api/products/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.json()), 1)
-        self.assertEqual(response.json()[0]["name"], "Laptop")
+
+        products = response.json()
+        product_names = [product["name"] for product in products]
+
+        self.assertIn("Laptop", product_names)
+        self.assertNotIn("Inactive Product", product_names)
 
     # 11. Check that product information is correctly returned.
     def test_product_list_returns_serialized_product_details(self):
         response = self.client.get("/api/products/")
 
-        product = response.json()[0]
+        self.assertEqual(response.status_code, 200)
+
+        products = response.json()
+
+        product = next(
+            item for item in products
+            if item["id"] == self.product.id
+        )
 
         self.assertEqual(product["name"], "Laptop")
         self.assertEqual(product["description"], "Test laptop")
@@ -83,7 +94,7 @@ class StoreAPITests(TestCase):
     def test_add_product_to_cart(self):
         response = self.post_json("/api/cart/", {
             "action": "add",
-            "product_id": self.product.id,
+            "id": self.product.id,
         })
 
         self.assertEqual(response.status_code, 200)
@@ -95,7 +106,7 @@ class StoreAPITests(TestCase):
 
         response = self.post_json("/api/cart/", {
             "action": "set",
-            "product_id": self.product.id,
+            "id": self.product.id,
             "quantity": 5,
         })
 
@@ -134,12 +145,12 @@ class StoreAPITests(TestCase):
     def test_adding_same_product_twice_accumulates_quantity(self):
         self.post_json("/api/cart/", {
             "action": "add",
-            "product_id": self.product.id,
+            "id": self.product.id,
         })
 
         response = self.post_json("/api/cart/", {
             "action": "add",
-            "product_id": self.product.id,
+            "id": self.product.id,
         })
 
         self.assertEqual(response.status_code, 200)
@@ -151,7 +162,7 @@ class StoreAPITests(TestCase):
 
         response = self.post_json("/api/cart/", {
             "action": "set",
-            "product_id": self.product.id,
+            "id": self.product.id,
             "quantity": 0,
         })
 
@@ -209,7 +220,7 @@ class StoreAPITests(TestCase):
     def test_cart_rejects_invalid_product_id(self):
         response = self.post_json("/api/cart/", {
             "action": "add",
-            "product_id": "invalid",
+            "id": "invalid",
         })
 
         self.assertEqual(response.status_code, 400)
@@ -264,7 +275,7 @@ class StoreAPITests(TestCase):
         self.assertEqual(response.json()["shipping"], 50.0)
         self.assertEqual(response.json()["total"], 850.0)
 
-    # 9. Check that orders above the free-shipping threshold have no fee.
+    # 9. Check that orders of 1000 or more receive free shipping.
     def test_checkout_has_free_shipping_at_1000(self):
         self.product.price = Decimal("1000.00")
         self.product.save()
