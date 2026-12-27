@@ -6,7 +6,7 @@ SECRET_KEY = "django-insecure-change-this-key-before-deployment"
 
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost","127.0.0.1"]
+ALLOWED_HOSTS = ["localhost","127.0.0.1", "mohamed5722.pythonanywhere.com"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
