@@ -1,5 +1,5 @@
 
-name: Django CI
+name: Django CI/CD
 
 on:
   push:
@@ -31,3 +31,20 @@ jobs:
 
       - name: Run tests
         run: python manage.py test
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Deploy to PythonAnywhere
+        uses: kazluBR/pythonanywhere-redeploy-action@v1.2.0
+        with:
+          host: "www.pythonanywhere.com"
+          username: ${{ secrets.PA_USERNAME }}
+          api_token: ${{ secrets.PA_API_TOKEN }}
+          domain_name: "mohamed5722.pythonanywhere.com"
