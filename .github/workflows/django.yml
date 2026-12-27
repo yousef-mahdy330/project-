@@ -1,114 +1,85 @@
 
-name: Django CI/CD
+import os
+import time
+from pathlib import Path
+from urllib.parse import quote
+import requests
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+username = os.environ["PA_USERNAME"]
+token = os.environ["PA_API_TOKEN"]
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
+base = f"https://www.pythonanywhere.com/api/v0/user/{username}"
+project = Path(".")
+remote = f"/home/{username}/NileCart/repo"
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+headers = {"Authorization": f"Token {token}"}
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-          cache: 'pip'
+excluded_dirs = {
+    ".git", ".github", "__pycache__",
+    ".venv", "venv", "node_modules"
+}
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+excluded_files = {
+    "db.sqlite3", ".env", ".DS_Store"
+}
 
-      - name: Django system check
-        run: python manage.py check
+session = requests.Session()
+session.headers.update(headers)
 
-      - name: Run tests
-        run: python manage.py test
+print("Uploading project files...")
 
-  deploy:
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+uploaded = 0
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+for file in sorted(project.rglob("*")):
+    if not file.is_file():
+        continue
 
-      - name: Install deployment dependency
-        run: pip install requests
+    relative = file.relative_to(project)
 
-      - name: Upload project and reload PythonAnywhere
-        env:
-          PA_USERNAME: ${{ secrets.PA_USERNAME }}
-          PA_API_TOKEN: ${{ secrets.PA_API_TOKEN }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          from urllib.parse import quote
-          import requests
+    if any(part in excluded_dirs for part in relative.parts):
+        continue
 
-          username = os.environ["PA_USERNAME"]
-          token = os.environ["PA_API_TOKEN"]
+    if file.name in excluded_files or file.suffix == ".pyc":
+        continue
 
-          base = f"https://www.pythonanywhere.com/api/v0/user/{username}"
-          project = Path(".")
-          remote = f"/home/{username}/NileCart/repo"
+    destination = f"{remote}/{relative.as_posix()}"
+    url = base + "/files/path" + quote(destination, safe="/")
 
-          headers = {"Authorization": f"Token {token}"}
+    for attempt in range(5):
+        # Stay below PythonAnywhere's 40 requests/minute limit.
+        time.sleep(1.6)
 
-          excluded_dirs = {
-              ".git", ".github", "__pycache__",
-              ".venv", "venv", "node_modules"
-          }
+        with file.open("rb") as content:
+            response = session.post(
+                url,
+                files={"content": (file.name, content)},
+                timeout=60
+            )
 
-          excluded_files = {
-              "db.sqlite3", ".env", ".DS_Store"
-          }
+        if response.status_code == 429:
+            wait = int(response.headers.get("Retry-After", 60))
+            print(f"Rate limited. Waiting {wait} seconds...")
+            time.sleep(wait)
+            continue
 
-          print("Uploading project files...")
+        response.raise_for_status()
+        break
+    else:
+        raise RuntimeError(f"Failed to upload {relative} after 5 attempts")
 
-          for file in project.rglob("*"):
-              if not file.is_file():
-                  continue
+    uploaded += 1
+    print(f"Uploaded ({uploaded}): {relative}")
 
-              relative = file.relative_to(project)
+print(f"Successfully uploaded {uploaded} files.")
 
-              if any(part in excluded_dirs for part in relative.parts):
-                  continue
+print("Reloading website...")
 
-              if file.name in excluded_files or file.suffix == ".pyc":
-                  continue
+reload_url = (
+    f"{base}/webapps/"
+    f"{username.lower()}.pythonanywhere.com/reload/"
+)
 
-              destination = f"{remote}/{relative.as_posix()}"
-              url = base + "/files/path" + quote(destination, safe="/")
+response = session.post(reload_url, timeout=60)
+response.raise_for_status()
 
-              with file.open("rb") as content:
-                  response = requests.post(
-                      url,
-                      headers=headers,
-                      files={"content": (file.name, content)}
-                  )
-
-              response.raise_for_status()
-              print(f"Uploaded: {relative}")
-
-          print("Reloading website...")
-
-          reload_url = (
-              f"{base}/webapps/"
-              f"{username.lower()}.pythonanywhere.com/reload/"
-          )
-
-          response = requests.post(reload_url, headers=headers)
-          response.raise_for_status()
-
-          print("Deployment successful!")
-          PY
+print("Deployment successful!")
